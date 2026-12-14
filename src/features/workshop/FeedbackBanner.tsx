@@ -25,7 +25,7 @@ export function FeedbackBanner() {
   return (
     <div
       role="status"
-      className={`pointer-events-auto absolute bottom-8 left-0 flex max-w-xl items-center gap-3 rounded-xl border px-4 py-3 shadow-xl backdrop-blur-md transition-all ${styles.container}`}
+      className={`pointer-events-auto flex w-full min-w-0 max-w-xl items-center gap-3 rounded-xl border px-3 py-2.5 shadow-xl backdrop-blur-md transition-all ${styles.container}`}
     >
       {styles.icon}
       <p className="flex-1 text-sm leading-snug">{feedback.message}</p>

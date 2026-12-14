@@ -26,7 +26,7 @@ export function WorkshopScreen() {
       <WorkshopCanvas />
 
       {/* Camada de HUD sobreposta */}
-      <div className="pointer-events-none absolute inset-0 flex flex-col justify-between p-4 md:p-6">
+      <div className="pointer-events-none absolute inset-0 grid grid-rows-[auto_minmax(0,1fr)_auto] p-4 md:p-6">
         {/* Cabeçalho Superior */}
         <header className="flex flex-wrap items-center justify-between gap-3">
           {/* Atividade */}
@@ -74,7 +74,7 @@ export function WorkshopScreen() {
         </header>
 
         {/* Área Central: Popover de Objetivos + Inspetor Lateral */}
-        <div className="relative my-auto flex items-start justify-between gap-4 py-2">
+        <div className="relative flex min-h-0 items-center justify-between gap-4 py-2">
           <div>
             {showObjectives && (
               <div className="pointer-events-auto w-80 rounded-2xl border border-slate-700/80 bg-slate-900/95 p-4 text-slate-100 shadow-2xl backdrop-blur-md">
@@ -100,8 +100,10 @@ export function WorkshopScreen() {
         </div>
 
         {/* Rodapé: Barra de Feedback + Inventário de Ferramentas */}
-        <footer className="flex flex-col items-center gap-3">
-          <FeedbackBanner />
+        <footer className="grid grid-cols-1 justify-items-center gap-3 xl:grid-cols-[minmax(0,1fr)_auto] xl:items-end">
+          <div className="flex w-full min-w-0 justify-center xl:justify-start">
+            <FeedbackBanner />
+          </div>
           <ToolInventory />
         </footer>
       </div>

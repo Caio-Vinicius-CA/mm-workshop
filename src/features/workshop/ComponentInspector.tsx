@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import {
   CheckCircle2,
   ChevronLeft,
+  ChevronRight,
   Cpu,
   Info,
   Lock,
@@ -34,6 +36,7 @@ const CLEANABLE_COMPONENTS: ComponentId[] = [
 ];
 
 export function ComponentInspector() {
+  const [isComponentListCollapsed, setIsComponentListCollapsed] = useState(false);
   const computer = useWorkshopStore((s) => s.session.computer);
   const selectedComponentId = useWorkshopStore((s) => s.selectedComponentId);
   const isAnimating = useWorkshopStore((s) => s.isAnimating);
@@ -41,17 +44,46 @@ export function ComponentInspector() {
   const runProcedure = useWorkshopStore((s) => s.runProcedure);
 
   if (!selectedComponentId) {
+    if (isComponentListCollapsed) {
+      return (
+        <aside className="pointer-events-auto flex w-12 flex-col items-center rounded-2xl border border-slate-700/80 bg-slate-900/90 p-2 text-slate-100 shadow-2xl backdrop-blur-md">
+          <button
+            type="button"
+            aria-label="Expandir lista de componentes"
+            title="Expandir lista de componentes"
+            aria-expanded={false}
+            onClick={() => setIsComponentListCollapsed(false)}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-sky-400 transition hover:bg-slate-800 hover:text-white"
+          >
+            <Cpu className="h-5 w-5" />
+          </button>
+        </aside>
+      );
+    }
+
     return (
-      <aside className="pointer-events-auto flex w-80 flex-col gap-3 rounded-2xl border border-slate-700/80 bg-slate-900/90 p-4 text-slate-100 shadow-2xl backdrop-blur-md">
-        <div className="flex items-center gap-2 border-b border-slate-800 pb-3">
-          <Cpu className="h-5 w-5 text-sky-400" />
-          <div>
-            <h2 className="text-sm font-semibold">Componentes na Bancada</h2>
-            <p className="text-xs text-slate-400">Clique no modelo 3D ou selecione abaixo</p>
+      <aside className="pointer-events-auto flex max-h-full min-h-0 w-80 flex-col gap-3 rounded-2xl border border-slate-700/80 bg-slate-900/90 p-4 text-slate-100 shadow-2xl backdrop-blur-md">
+        <div className="flex items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div className="flex items-center gap-2">
+            <Cpu className="h-5 w-5 shrink-0 text-sky-400" />
+            <div>
+              <h2 className="text-sm font-semibold">Componentes na Bancada</h2>
+              <p className="text-xs text-slate-400">Clique no modelo 3D ou selecione abaixo</p>
+            </div>
           </div>
+          <button
+            type="button"
+            aria-label="Minimizar lista de componentes"
+            title="Minimizar lista de componentes"
+            aria-expanded={true}
+            onClick={() => setIsComponentListCollapsed(true)}
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-800 hover:text-white"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
         </div>
 
-        <div className="flex max-h-[60vh] flex-col gap-1.5 overflow-y-auto pr-1">
+        <div className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto pr-1">
           {COMPONENT_ORDER.map((id) => {
             const def = COMPONENT_DEFINITIONS[id];
             const instance = computer.components[id];

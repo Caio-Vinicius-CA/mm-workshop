@@ -16,8 +16,8 @@ export function ToolInventory() {
   const selectTool = useWorkshopStore((s) => s.selectTool);
 
   return (
-    <div className="pointer-events-auto flex flex-col items-center gap-2">
-      <div className="flex items-center gap-2 rounded-2xl border border-slate-700/80 bg-slate-900/90 p-2 shadow-2xl backdrop-blur-md">
+    <div className="pointer-events-auto flex w-full flex-col items-center gap-2 xl:w-auto xl:shrink-0 xl:justify-self-end">
+      <div className="flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-slate-700/80 bg-slate-900/90 p-2 shadow-2xl backdrop-blur-md">
         {TOOL_LIST.map((tool) => {
           const isActive = selectedToolId === tool.id;
           return (
@@ -27,7 +27,7 @@ export function ToolInventory() {
               disabled={isAnimating}
               onClick={() => selectTool(tool.id)}
               title={tool.description}
-              className={`flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
+              className={`flex items-center gap-2 rounded-xl px-2.5 py-2 text-xs font-medium transition-all ${
                 isActive
                   ? "bg-sky-500 text-slate-950 shadow-md shadow-sky-500/25"
                   : "text-slate-300 hover:bg-slate-800 hover:text-white"
