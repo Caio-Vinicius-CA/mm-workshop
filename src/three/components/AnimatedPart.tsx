@@ -52,7 +52,7 @@ export function AnimatedPart({
     targetPos.current.set(pos[0], pos[1], pos[2]);
     targetRot.current.set(rot[0], rot[1], rot[2]);
 
-    const speed = Math.min(1, delta * 8);
+    const speed = Math.min(1, delta * 6);
     groupRef.current.position.lerp(targetPos.current, speed);
     groupRef.current.rotation.x +=
       (targetRot.current.x - groupRef.current.rotation.x) * speed;
