@@ -83,6 +83,16 @@ h1 {
     margin: 20px 0;
   }
 }
+
+@media (max-width: 639px) {
+  .workshop-activity-title {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+  }
+}
+
 h2 {
   font-size: 24px;
   line-height: 118%;

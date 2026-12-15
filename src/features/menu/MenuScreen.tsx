@@ -6,8 +6,8 @@ export function MenuScreen() {
   const startActivity = useWorkshopStore((s) => s.startActivity);
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-slate-950 p-6 text-slate-100">
-      <div className="w-full max-w-3xl space-y-8">
+    <div className="flex min-h-dvh flex-col items-center justify-center bg-slate-950 p-4 text-slate-100 sm:p-6">
+      <div className="w-full max-w-3xl space-y-6 sm:space-y-8">
         {/* Cabeçalho da Plataforma */}
         <header className="space-y-3 text-center">
           <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-sky-400 uppercase">
@@ -24,7 +24,7 @@ export function MenuScreen() {
         </header>
 
         {/* Cartão da Atividade 01 */}
-        <section className="rounded-3xl border border-slate-800 bg-slate-900/80 p-6 shadow-2xl sm:p-8">
+        <section className="rounded-3xl border border-slate-800 bg-slate-900/80 p-4 shadow-2xl sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-5">
             <div className="flex items-center gap-3">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-500/15 text-sky-400">

@@ -18,11 +18,11 @@ export function EvaluationScreen() {
   if (!report) return null;
 
   return (
-    <div className="min-h-screen bg-slate-950 p-6 text-slate-100">
+    <div className="min-h-dvh bg-slate-950 p-4 text-slate-100 sm:p-6">
       <div className="mx-auto max-w-4xl space-y-6">
         {/* Banner de Resultado Geral */}
         <section
-          className={`rounded-3xl border p-6 sm:p-8 ${
+          className={`rounded-3xl border p-4 sm:p-8 ${
             report.approved
               ? "border-emerald-500/40 bg-emerald-950/30"
               : "border-amber-500/40 bg-amber-950/30"
@@ -106,7 +106,7 @@ export function EvaluationScreen() {
         </section>
 
         {/* Critérios Técnicos Verificados */}
-        <section className="rounded-3xl border border-slate-800 bg-slate-900/80 p-6">
+        <section className="rounded-3xl border border-slate-800 bg-slate-900/80 p-4 sm:p-6">
           <h2 className="mb-4 text-base font-semibold text-white">
             Critérios de Validação do Equipamento
           </h2>
@@ -135,7 +135,7 @@ export function EvaluationScreen() {
         </section>
 
         {/* Histórico Cronológico da Sessão */}
-        <section className="rounded-3xl border border-slate-800 bg-slate-900/80 p-6">
+        <section className="rounded-3xl border border-slate-800 bg-slate-900/80 p-4 sm:p-6">
           <div className="mb-4 flex items-center gap-2">
             <ClipboardList className="h-5 w-5 text-sky-400" />
             <h2 className="text-base font-semibold text-white">

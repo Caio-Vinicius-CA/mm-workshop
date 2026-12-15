@@ -62,7 +62,7 @@ export function ComponentInspector() {
     }
 
     return (
-      <aside className="pointer-events-auto flex max-h-full min-h-0 w-80 flex-col gap-3 rounded-2xl border border-slate-700/80 bg-slate-900/90 p-4 text-slate-100 shadow-2xl backdrop-blur-md">
+      <aside className="pointer-events-auto flex max-h-full min-h-0 w-80 max-w-full flex-col gap-3 rounded-2xl border border-slate-700/80 bg-slate-900/90 p-4 text-slate-100 shadow-2xl backdrop-blur-md">
         <div className="flex items-center justify-between gap-2 border-b border-slate-800 pb-3">
           <div className="flex items-center gap-2">
             <Cpu className="h-5 w-5 shrink-0 text-sky-400" />
@@ -126,7 +126,7 @@ export function ComponentInspector() {
   const needsCleaning = CLEANABLE_COMPONENTS.includes(selectedComponentId);
 
   return (
-    <aside className="pointer-events-auto flex w-80 flex-col gap-4 rounded-2xl border border-slate-700/80 bg-slate-900/90 p-4 text-slate-100 shadow-2xl backdrop-blur-md">
+    <aside className="pointer-events-auto flex max-h-full min-h-0 w-80 max-w-full flex-col gap-4 overflow-y-auto rounded-2xl border border-slate-700/80 bg-slate-900/90 p-4 text-slate-100 shadow-2xl backdrop-blur-md">
       <div className="flex items-start justify-between gap-2 border-b border-slate-800 pb-3">
         <div>
           <button
